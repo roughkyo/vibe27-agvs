@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6차시 ㅣ 사용성 검토와 디버깅 — 바이브코딩 실습 페이지(중등심화)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%2300703e'/><text x='16' y='21' text-anchor='middle' font-size='15' font-weight='700' fill='%23fff' font-family='sans-serif'>6</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-page="s6">
+
+<header class="top">
+  <div class="top-inner">
+    <a class="top-brand" href="index.html">
+      <div class="eyebrow">2026 인공지능 활용 선도교사 후속전문연수</div>
+      <h1>바이브코딩 실습 페이지(중등심화)</h1>
+    </a>
+    <form class="settings" id="settings" autocomplete="off">
+      <label for="v-subject">교과·학년·단원<input id="v-subject" placeholder="고2 인공지능 · 생성형 AI"></label>
+      <label for="v-app">내 앱 이름<input id="v-app" placeholder="수준별 학습자료 변환기"></label>
+      <label for="v-repo">저장소 이름(영문)<input id="v-repo" placeholder="level-reader"></label>
+      <label for="v-classCode">가상 반 코드<input id="v-classCode" class="short" placeholder="1-3"></label>
+      <label class="advtog" for="v-adv">
+        <span>심화 과제</span>
+        <span class="sw"><input type="checkbox" id="v-adv" checked><i></i><b id="v-adv-t">보기</b></span>
+      </label>
+    </form>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sessions" aria-label="차시 페이지 이동">
+    <a class="sbtn" data-page-id="index" href="index.html">
+      <span class="num">안내</span>
+      <span class="t">사전 준비·가이드<span class="subt">접속 링크 · 주의사항</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s4" href="session4.html">
+      <span class="num">4</span>
+      <span class="t">4차시<span class="subt">AI API · 학습자료 앱</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s5" href="session5.html">
+      <span class="num">5</span>
+      <span class="t">5차시<span class="subt">Vercel 배포 · Supabase</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s6" href="session6.html" aria-current="page">
+      <span class="num">6</span>
+      <span class="t">6차시<span class="subt">질문 보드 · 디버깅</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+
+    <div class="nav-quick">
+      <div class="nav-quick-title">6차시 필수 바로가기</div>
+      <a href="https://supabase.com" target="_blank" rel="noopener">Supabase SQL Editor <span>↗</span></a>
+      <a href="https://vercel.com" target="_blank" rel="noopener">Vercel Deployments <span>↗</span></a>
+      <a href="https://chromewebstore.google.com" target="_blank" rel="noopener">크롬 웹스토어 (Playwright) <span>↗</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="head">
+      <div class="row">
+        <span class="stage">표현하기 (Expression)</span>
+        <span class="chip">Claude 데스크톱 앱</span>
+        <span class="chip">board.html</span>
+        <span class="chip">Skill</span>
+        <span class="chip">Playwright MCP</span>
+        <span class="chip">50분</span>
+      </div>
+      <h2>6차시 ㅣ 사용성 검토와 디버깅 (우리 반 질문 보드)</h2>
+      <p class="goal">5차시 Supabase 기록(answers·questions)으로 교사용 통계 보드(board.html)를 만들고, 동료 관찰·예외 시험·Playwright MCP로 찾은 오류를 기록·수정해 Vercel 자동 배포까지 검증합니다.</p>
+      <div class="prog"><span class="bar"><i id="pbar"></i></span><span id="ptxt">0% 완료</span></div>
+    </section>
+
+    <!-- 01. 질문 보드 설계 -->
+    <section class="section">
+      <h3>01. 우리 반 질문 보드 설계 (설계명세서 · PRD · TRD)<small>10분 · 모델 Opus · 추론 강도 높음</small></h3>
+      <div class="stack">
+        <div class="note tip">
+          <b>익명 자유 게시판이 아닌 '통계 기반 교사용 보드'</b>
+          5차시 <code>answers</code>·<code>questions</code> 표와 기존 파일(<code>index.html</code>·<code>teacher.html</code>·<code>api/feedback.js</code>·<code>submit.js</code>·<code>results.js</code>)은 그대로 유지하고, <code>board.html</code>·<code>board.js</code>·<code>api/stats.js</code>·통계 뷰 SQL만 추가합니다. <strong>학생 순위표·실명 표시는 금지</strong>합니다.
+        </div>
+
+        <div class="fill-card">
+          <div class="fill-head">
+            <h4><span class="fill-badge">직접 작성</span>나만의 질문 보드 설계명세서 빈칸</h4>
+            <span class="fill-saved">이 브라우저에 자동 저장됨</span>
+          </div>
+          <div class="fill-grid">
+            <div class="field">
+              <label for="s6-d1">대상 교과·단원 및 가상 반 코드</label>
+              <input id="s6-d1" data-fill="s6.spec.target" data-label="대상 교과·단원·반 코드" placeholder="예: 고2 인공지능 기초 · 트랜스포머 (2-1반)">
+            </div>
+            <div class="field">
+              <label for="s6-d2">사용 장면</label>
+              <input id="s6-d2" data-fill="s6.spec.scene" data-label="사용 장면" placeholder="예: 수업 마무리 5분, 교사 화면(board.html) 오개념 보충">
+            </div>
+            <div class="field span2">
+              <label for="s6-d3">수업 문제 &amp; 보드에서 바로 확인하고 싶은 질문</label>
+              <textarea id="s6-d3" data-fill="s6.spec.problem" data-label="수업 문제 및 확인 목표" placeholder="예: 토큰·임베딩·어텐션·온도 중 어느 개념에서 질문이 집중됐는지, 문항별 오답률이 얼마인지 한 화면에 파악하기"></textarea>
+            </div>
+            <div class="field span2">
+              <label for="s6-d4">내 교과에서 꼭 집계할 핵심 용어 유형 (한글·영문 등)</label>
+              <input id="s6-d4" data-fill="s6.spec.terms" data-label="집계할 핵심 용어 유형" placeholder="예: 한글 + 영문 용어(Temperature, MLP 등) 함께 집계">
+            </div>
+          </div>
+          <div class="fill-actions">
+            <button type="button" class="btn-copy-fill"
+              data-prefix="5차시 answers·questions 표를 바탕으로 우리 반 질문 보드 설계명세서를 작성해줘. 학생 순위 공개 금지, 교사 코드(TEACHER_CODE) 보호, 실명 제외 원칙을 반드시 포함해줘."
+              data-suffix="설계명세서가 정리되면 PRD와 TRD로 나누어 주고, 아직 코드는 만들지 마.">작성 내용으로 질문 보드 설계 프롬프트 복사</button>
+            <button type="button" class="btn-clear-fill">빈칸 초기화</button>
+          </div>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag opus">Opus</span>① 설계명세서 작성 &amp; ② PRD·TRD 분리</span><button class="copy" type="button">복사</button></div>
+          <pre>5차시 answers·questions 표를 바탕으로 {subject} 수업을 위한 우리 반 질문 보드 설계명세서를 같이 쓰자. 학생 순위 공개 금지, 교사 코드 보호, 실명 제외 원칙을 넣어줘.
+
+설계명세서를 바탕으로 PRD와 TRD로 나눠줘. 새 파일은 board.html, board.js, api/stats.js, supabase/migrations 통계 뷰로 정리하고, 아직 코드는 만들지 마.</pre>
+        </div>
+
+        <label class="step" for="ck-s6-1">
+          <input type="checkbox" id="ck-s6-1" data-key="s6.1">
+          <span><span class="st">질문 보드 설계명세서·PRD·TRD 3종을 작성하고 교육 원칙(순위 금지·교사 코드 보호·실명 제외)을 검토했다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 02. 기본 미션 1: 질문 보드 구현·디자인 업그레이드·배포 -->
+    <section class="section">
+      <h3>02. 기본 미션 1 ㅣ 질문 보드 구현 · 스킬 디자인 · SQL 반영·배포<small>13분 · 모델 Sonnet 5.5 · 추론 강도 중간</small></h3>
+      <div class="stack">
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>① 통계 뷰 SQL · api/stats.js · board.html 구현</span><button class="copy" type="button">복사</button></div>
+          <pre>TRD.md대로 supabase/migrations/에 반별 수준 질문 수, 확인 질문 정답률, 힌트 단계 분포를 집계하는 통계 뷰 SQL을 만들어줘. api/stats.js는 TEACHER_CODE를 확인한 뒤 이 뷰와 questions 한글·영문 핵심 용어 상위 5개, 번호별 목록을 반환하게 해줘.
+
+board.html과 board.js를 만들어 교사 코드와 반 코드를 입력하면 막대그래프·정답률·자주 나온 용어·힌트 현황·번호별 보기가 나오게 해줘. 학생 순위표는 빼줘.
+
+다문화 학생에 대한 뷰는 따로 만들지 않을 거야. 완성되면 Vercel 배포 전에 먼저 로컬에서 질문 보드를 확인해 보자.</pre>
+        </div>
+
+        <div class="note tip">
+          <b>Skill(스킬)이란?</b>
+          특정 작업을 처리하는 방법(지침·절차·예시)을 폴더 하나에 담아 둔 Claude Code 기능입니다. 화면 디자인 기준(<code>frontend-design</code>)처럼 자주 반복하는 작업을 매번 길게 설명하지 않고 같은 품질로 처리할 때 사용합니다.
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag ext">디자인 업그레이드</span>frontend-design 스킬로 클레이모피즘 적용</span><button class="copy" type="button">복사</button></div>
+          <pre>frontend-design 스킬을 사용해서 질문 보드 디자인에 클레이모피즘을 적용해 줘.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>기존 저장소 커밋·푸시 및 SQL 반영·배포 확인</span><button class="copy" type="button">복사</button></div>
+          <pre>4~5차시와 같은 GitHub 저장소({repo})에 이어서 커밋·푸시할 거야.
+1. 새로 만든 통계 뷰 SQL(supabase/migrations/..._stats_view.sql) 내용을 확인하고, 내가 Supabase SQL Editor에 붙여넣어 Run할 수 있게 SQL 경로와 실행 순서를 알려줘.
+2. SQL 실행이 끝나면 .gitignore·.vercelignore로 .env.local과 비밀 키·SQL 파일이 제외되는지 확인한 뒤, 기존 GitHub 저장소(main)에 커밋·푸시해줘.
+3. Vercel 자동 배포가 끝나면 배포 주소 /board.html 정상 접속·틀린 교사 코드 차단(401)·콘솔 오류 여부를 확인해줘.</pre>
+        </div>
+
+        <div class="note warn">
+          <b>통계 그래프가 비어 있다면 확인할 3가지</b>
+          ① 가상 반 코드(<code>{classCode}</code>) 기록이 3건 이상 있는지(부족하면 학생 화면에서 가상 질문 2~3건 먼저 입력) · ② 새 통계 뷰 SQL을 Supabase SQL Editor에서 <strong>Run</strong>했는지 · ③ Vercel 환경변수 <code>TEACHER_CODE</code>와 일치하는지 확인하세요.
+        </div>
+
+        <label class="step" for="ck-s6-2">
+          <input type="checkbox" id="ck-s6-2" data-key="s6.2">
+          <span><span class="st">통계 뷰 SQL을 Supabase SQL Editor에서 Run해 성공(Success. No rows returned)을 확인했다</span></span>
+        </label>
+        <label class="step" for="ck-s6-3">
+          <input type="checkbox" id="ck-s6-3" data-key="s6.3">
+          <span><span class="st">기존 GitHub 저장소 푸시 → Vercel 자동 배포 후 배포 주소 /board.html에서 그래프가 정상 표시된다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 03. 기본 미션 2: 동료 사용 관찰 & 오류 기록지 -->
+    <section class="section">
+      <h3>03. 기본 미션 2 ㅣ 동료 말없이 관찰하기 &amp; 오류 기록지 작성<small>10분 (각 5분 역할 교대)</small></h3>
+      <div class="stack">
+        <div class="two">
+          <div class="manual">
+            <div class="mt"><span class="os">순서</span>동료 피드백 진행 (10분)</div>
+            <ol>
+              <li>동료 교사에게 배포 주소와 가상 반 코드(<code>{classCode}</code>) 전달</li>
+              <li>짝이 학생 화면(질문·답 제출) → 교사 보드(<code>/board.html</code>) 순서로 사용</li>
+              <li>제작자는 <strong>옆에서 설명하지 않고 말없이 관찰·기록</strong></li>
+              <li>5분 뒤 역할 교대 → 학생/교사 관점 피드백 공유</li>
+            </ol>
+          </div>
+          <div class="manual">
+            <div class="mt"><span class="os">관찰 포인트</span>기록할 4가지 요소</div>
+            <ul>
+              <li><strong>오래 걸린 부분</strong>: 다음 버튼을 찾느라 5초 이상 멈춘 화면</li>
+              <li><strong>질문한 곳</strong>: "여기에 뭘 입력해요?"처럼 물어본 항목</li>
+              <li><strong>잘못 누른 곳</strong>: 다른 버튼·메뉴를 잘못 누른 순간</li>
+              <li><strong>화면 불편</strong>: 글자 잘림·긴 용어 겹침·모바일 가로 스크롤</li>
+            </ul>
+          </div>
+        </div>
+
+        <details class="ex-fold">
+          <summary><span class="tag ex">참고 예시</span>오류 기록지 사례 5건 (중1 과학 2건 · 고2 생성형 AI 3건)</summary>
+          <div class="fold-body">
+            <div class="tbl-wrap">
+              <table class="guide-table">
+                <thead>
+                  <tr><th>사례</th><th>조건 · 행동</th><th>기대 결과</th><th>실제 결과</th><th>달라진 단계</th></tr>
+                </thead>
+                <tbody>
+                  <tr><td>예시 1. 빈 질문 저장</td><td>1-3반 공백만 넣고 [질문하기] 클릭</td><td>안내 문구 후 저장 안 됨</td><td>빈 질문이 questions에 저장됨</td><td>입력 · 처리</td></tr>
+                  <tr><td>예시 2. 다른 반 섞임</td><td>board.html에서 1-3반 조회</td><td>1-3반만 집계</td><td>1-4반 질문까지 합산됨</td><td>처리 · 저장</td></tr>
+                  <tr><td>예시 3. 영문 용어 누락</td><td>2-1반 질문에 Temperature·MLP 포함</td><td>상위 5개에 영문 표시</td><td>한글만 집계해 누락됨</td><td>처리 (<code>api/stats.js</code>)</td></tr>
+                  <tr><td>예시 4. 정답률 왜곡</td><td>학생 1명이 5번 문항 2번 제출</td><td>최신 답 1건 기준 계산</td><td>중복 행 합산으로 오차 발생</td><td>처리 · 저장 (SQL)</td></tr>
+                  <tr><td>예시 5. 긴 용어 겹침</td><td>휴대폰 세로로 board.html 열기</td><td>포지셔널 인코딩 정상 표시</td><td>글자가 겹치거나 잘림</td><td>출력 (<code>board.html</code>)</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <!-- 연수생 직접 작성: 나만의 오류 기록지 -->
+        <div class="fill-card">
+          <div class="fill-head">
+            <h4><span class="fill-badge">직접 작성</span>나만의 오류 기록지 (조건 · 행동 · 기대 · 실제 · 단계)</h4>
+            <span class="fill-saved">이 브라우저에 자동 저장됨</span>
+          </div>
+          <div class="fill-grid">
+            <div class="field">
+              <label for="err1-cond">오류 1 — 조건 (화면·반 코드·기기)</label>
+              <input id="err1-cond" data-fill="s6.err1.cond" data-label="[오류 1] 조건" placeholder="예: 학생 화면 / 1-3반 / PC 크롬">
+            </div>
+            <div class="field">
+              <label for="err1-stage">달라진 단계</label>
+              <select id="err1-stage" data-fill="s6.err1.stage" data-label="[오류 1] 달라진 단계">
+                <option value="">— 단계 선택 —</option>
+                <option value="입력 (화면 검사)">입력 (화면 검사)</option>
+                <option value="처리 (서버 함수·집계)">처리 (서버 함수·집계)</option>
+                <option value="출력 (그래프·화면 표시)">출력 (그래프·화면 표시)</option>
+                <option value="저장 (Supabase 표·뷰)">저장 (Supabase 표·뷰)</option>
+                <option value="사용성 문제 (관찰)">사용성 문제 (관찰)</option>
+              </select>
+            </div>
+            <div class="field span2">
+              <label for="err1-act">오류 1 — 행동 (무엇을 입력·클릭했는가)</label>
+              <input id="err1-act" data-fill="s6.err1.act" data-label="[오류 1] 행동" placeholder="예: 공백만 입력하고 제출 버튼 클릭 / 비정상 학번 00000 입력">
+            </div>
+            <div class="field">
+              <label for="err1-exp">기대 결과</label>
+              <input id="err1-exp" data-fill="s6.err1.exp" data-label="[오류 1] 기대 결과" placeholder="원래 나와야 할 결과">
+            </div>
+            <div class="field">
+              <label for="err1-real">실제 결과</label>
+              <input id="err1-real" data-fill="s6.err1.real" data-label="[오류 1] 실제 결과" placeholder="화면에 나타난 실제 결과">
+            </div>
+          </div>
+
+          <div class="fill-grid" style="padding-top:8px;border-top:1px dashed var(--line);">
+            <div class="field">
+              <label for="err2-cond">오류 2 — 조건 (선택)</label>
+              <input id="err2-cond" data-fill="s6.err2.cond" data-label="[오류 2] 조건" placeholder="예: 교사 보드(/board.html) / 모바일 세로">
+            </div>
+            <div class="field">
+              <label for="err2-stage">달라진 단계</label>
+              <select id="err2-stage" data-fill="s6.err2.stage" data-label="[오류 2] 달라진 단계">
+                <option value="">— 단계 선택 —</option>
+                <option value="입력 (화면 검사)">입력 (화면 검사)</option>
+                <option value="처리 (서버 함수·집계)">처리 (서버 함수·집계)</option>
+                <option value="출력 (그래프·화면 표시)">출력 (그래프·화면 표시)</option>
+                <option value="저장 (Supabase 표·뷰)">저장 (Supabase 표·뷰)</option>
+                <option value="사용성 문제 (관찰)">사용성 문제 (관찰)</option>
+              </select>
+            </div>
+            <div class="field span2">
+              <label for="err2-act">오류 2 — 행동 · 기대 · 실제 요약</label>
+              <textarea id="err2-act" data-fill="s6.err2.summary" data-label="[오류 2] 행동·기대·실제" placeholder="행동 / 기대 결과 / 실제 결과를 간단히 적어 주세요"></textarea>
+            </div>
+          </div>
+
+          <div class="fill-actions">
+            <button type="button" class="btn-copy-fill"
+              data-prefix="아래 오류 기록지를 보고 바로 코드를 고치지 말고, 각 오류의 원인과 고칠 코드 위치·수정 계획을 먼저 표로 정리해줘."
+              data-suffix="우선순위가 가장 높은 1건부터 순서대로 고칠 계획을 제안해줘.">오류 기록지로 원인 분석 프롬프트 복사</button>
+            <button type="button" class="btn-clear-fill">기록지 비우기</button>
+          </div>
+        </div>
+
+        <label class="step" for="ck-s6-4">
+          <input type="checkbox" id="ck-s6-4" data-key="s6.4">
+          <span><span class="st">동료 관찰과 예외 시험 4가지(공백·빈 질문 / 버튼 연타 중복 / 다른 반 섞임 / 틀린 교사 코드·비정상 학번)로 오류 1건 이상 기록했다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 04. Claude Code 팁 ①: MCP로 자동 시험하기 -->
+    <section class="section">
+      <h3>04. Claude Code 팁 ① ㅣ MCP로 자동 시험하기 (Playwright · Supabase)<small>강사 시연 및 희망자 실습</small></h3>
+      <div class="stack">
+        <div class="manual">
+          <div class="mt"><span class="tag tpl">연결 방법</span>Playwright MCP &amp; Supabase MCP (Claude 데스크톱 앱)</div>
+          <ol>
+            <li><strong>Playwright란?</strong> Microsoft에서 발표한 웹 브라우저 자동화 도구(코드 순서대로 브라우저 클릭·입력 시험)</li>
+            <li>Claude 데스크톱 앱 <strong>Settings → Connectors / MCP</strong>에서 Playwright MCP · Supabase MCP 연결 및 대화창 도구 활성화 확인</li>
+            <li><strong>Playwright MCP 실행이 안 될 경우</strong>: <a href="https://chromewebstore.google.com" target="_blank" rel="noopener">크롬 웹스토어</a>에서 <code>Playwright MCP Bridge</code>(Playwright Extension) 설치 후 재시도</li>
+          </ol>
+        </div>
+
+        <div class="note warn">
+          <b>MCP 보안 주의 사항</b>
+          반드시 <strong>가상 데이터·연수용 프로젝트만 연결</strong>하세요. Supabase MCP는 읽기 전용을 권장하며 실제 학교·학생 DB에는 절대 연결하지 않습니다.
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag">MCP</span>Playwright MCP 자동 시험 &amp; 수정 코드 위치 표 요청</span><button class="copy" type="button">복사</button></div>
+          <pre>Playwright MCP를 사용해 내 배포 주소(여기에 배포 주소 입력)에서 빈 입력·중복 제출 테스트, 비정상 학번 입력 테스트 등을 진행한 뒤, 수정해야 할 사항과 코드에서 수정되어야 할 위치를 우선순위 표로 정리해줘.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag">MCP</span>Supabase MCP 구조·RLS 점검 요청</span><button class="copy" type="button">복사</button></div>
+          <pre>Supabase MCP로 questions 표와 answers 표, 통계 뷰, RLS 정책 설정이 설계대로 되어 있는지 확인해줘.</pre>
+        </div>
+
+        <label class="step" for="ck-s6-5">
+          <input type="checkbox" id="ck-s6-5" data-key="s6.5">
+          <span><span class="st">MCP 자동 시험(또는 강사 시연)을 통해 수정할 사항과 코드 위치 표를 확인했다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 05. 기본 미션 3: 원인 먼저, 한 번에 하나씩 수정 -->
+    <section class="section">
+      <h3>05. 기본 미션 3 ㅣ 원인 먼저, 한 번에 하나씩 수정 &amp; 자동 배포<small>7분 · 수정 전 커밋 → 수정 → 회귀 검사 → 배포</small></h3>
+      <div class="stack">
+        <div class="routine">
+          <div class="flow">
+            <span>① 원인·계획 (Opus · 높음)</span><em>→</em><span>② 수정 (Sonnet 5.5)</span><em>→</em><span>③ 회귀 검사</span><em>→</em><span>④ 커밋·푸시</span><em>→</em><span>⑤ Vercel 자동 배포</span>
+          </div>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>우선순위 수정 요청 (수정 전 커밋 → 수정 → GitHub·Vercel 배포)</span><button class="copy" type="button">복사</button></div>
+          <pre>오류 기록: [발견 문제, 수정 사항]을 중심으로 우선순위가 높은 3가지 사항에 대해 먼저 수정을 시작하자. 수정 전 내용을 커밋한 다음, 코드 수정을 시작하고 GitHub·Vercel 배포까지 완료해줘.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag">기본</span>오류 1건 단위 커밋·푸시 마무리 요청</span><button class="copy" type="button">복사</button></div>
+          <pre>방금 고친 오류 1건만 커밋 메시지 "fix: 빈 질문 저장 차단"으로 커밋하고 GitHub에 푸시해줘.</pre>
+        </div>
+
+        <div class="note tip">
+          <b>팁 ② 컨텍스트 정리 &amp; 되돌리기</b>
+          • 오류 1건 해결 후 새 세션(또는 <code>/clear</code>)으로 대화 정리 · 원인 분석은 Opus + 높음, 단순 수정은 Sonnet 5.5 + 중간<br>
+          • <strong>커밋 전 되돌리기</strong>: 수정이 어긋나면 "방금 변경 내용 취소해줘" 요청 · <strong>Git 되돌리기</strong>: 커밋·푸시 후 문제가 생기면 "이전 커밋으로 복구해줘" 요청
+        </div>
+
+        <label class="step" for="ck-s6-6">
+          <input type="checkbox" id="ck-s6-6" data-key="s6.6">
+          <span><span class="st">수정 전 커밋을 남기고 오류를 수정한 뒤 GitHub 푸시 → Vercel Deployments 자동 배포 성공을 확인했다</span></span>
+        </label>
+        <label class="step" for="ck-s6-7">
+          <input type="checkbox" id="ck-s6-7" data-key="s6.7">
+          <span><span class="st">배포 주소에서 고친 오류가 재현되지 않고 4·5차시 기존 기능(힌트·저장·teacher.html)도 정상 동작한다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 06. 필수 점검 & 심화(회귀 검사 스킬) -->
+    <section class="section">
+      <h3>06. 필수 점검 3가지<small>7차시 공유회 확정 주소 통과 기준</small></h3>
+      <div class="stack">
+        <label class="step" for="ck-s6-8">
+          <input type="checkbox" id="ck-s6-8" data-key="s6.8">
+          <span><span class="st">① 키 노출 점검: F12 Sources·Network와 GitHub 저장소에서 API 키·secret key 검색 결과 0건</span></span>
+        </label>
+        <label class="step" for="ck-s6-9">
+          <input type="checkbox" id="ck-s6-9" data-key="s6.9">
+          <span><span class="st">② 학생 자료 보호: 교사 코드 없이 api/stats.js 호출 시 차단(401), 실명 열·학생 순위표 없음, 다른 반 자료 미노출</span></span>
+        </label>
+        <label class="step" for="ck-s6-10">
+          <input type="checkbox" id="ck-s6-10" data-key="s6.10">
+          <span><span class="st">③ 통계·회귀 확인: DB 행 수와 막대그래프 합계 일치, 빈 입력·중복·영문 용어 재확인, 4·5차시 기능 정상</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 심화 미션 -->
+    <section class="section adv">
+      <h3>스킬(Skills)로 회귀 검사 자동화 &amp; 모바일·README 다듬기<small>필수 점검을 마친 분</small></h3>
+      <div class="stack">
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag adv">심화</span>회귀 검사 스킬(.claude/skills/회귀검사/SKILL.md) 만들기</span><button class="copy" type="button">복사</button></div>
+          <pre>우리 앱의 회귀 검사 체크리스트(키 노출 점검, 교사 코드 차단, 빈 입력·중복·비정상 학번 차단, 통계 합계 일치, 4·5차시 힌트·저장 정상)를 .claude/skills/회귀검사/SKILL.md 스킬 파일로 만들어줘. 앞으로 내가 "회귀 검사 해줘"라고 하면 이 순서대로 점검해줘.</pre>
+        </div>
+        <label class="step" for="ck-s6-11">
+          <input type="checkbox" id="ck-s6-11" data-key="s6.11">
+          <span><span class="st">(심화) 회귀 검사 스킬을 작성·실행하고 모바일 화면 및 README.md를 정리했다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 07. 7차시 앱 공유회 준비 (연수생 직접 작성) -->
+    <section class="section">
+      <h3>07. 7차시 앱 공유회 준비물 작성<small>연수생이 직접 채워 두는 발표 카드</small></h3>
+      <div class="stack">
+        <div class="fill-card">
+          <div class="fill-head">
+            <h4><span class="fill-badge">직접 작성</span>7차시 앱 소개 카드 (확정 주소 · 수정 근거)</h4>
+            <span class="fill-saved">이 브라우저에 자동 저장됨</span>
+          </div>
+          <div class="fill-grid">
+            <div class="field">
+              <label for="s6-c1">① 확정 배포 주소 (학생용 / 보드용)</label>
+              <input id="s6-c1" data-fill="s6.card.url" data-label="확정 배포 주소" placeholder="예: https://level-reader.vercel.app (보드: /board.html)">
+            </div>
+            <div class="field">
+              <label for="s6-c2">③ 시연용 가상 데이터 (반 코드 · 번호, 실명 금지)</label>
+              <input id="s6-c2" data-fill="s6.card.demo" data-label="시연용 가상 데이터" placeholder="예: 1-3반 또는 2-1반 / 번호 1, 2, 7">
+            </div>
+            <div class="field span2">
+              <label for="s6-c3">② 수업 목적 및 활용 장면 (4차시 → 5차시 → 6차시 흐름)</label>
+              <textarea id="s6-c3" data-fill="s6.card.purpose" data-label="수업 목적 및 활용 장면" placeholder="예: 수준별 자료 읽기·힌트 → Supabase 저장 → 마무리 5분 질문 보드로 오개념 보충"></textarea>
+            </div>
+            <div class="field">
+              <label for="s6-c4">동료 관찰·디버깅으로 가장 크게 고친 점 1가지</label>
+              <textarea id="s6-c4" data-fill="s6.card.fix" data-label="가장 크게 고친 점" placeholder="예: 비정상 학번(00000·99999) 차단 및 중복 채점 오저장 수정"></textarea>
+            </div>
+            <div class="field">
+              <label for="s6-c5">수정 근거 (관찰·시험 결과)</label>
+              <textarea id="s6-c5" data-fill="s6.card.reason" data-label="수정 근거" placeholder="예: Playwright MCP 시험에서 미입력 후 재진입 시 답 소실 발견"></textarea>
+            </div>
+          </div>
+          <div class="fill-actions">
+            <button type="button" class="btn-copy-fill" data-prefix="[7차시 앱 공유회 소개 카드 — {app}]">소개 카드 텍스트 복사</button>
+            <button type="button" class="btn-clear-fill">소개 카드 비우기</button>
+          </div>
+        </div>
+
+        <div class="routine">
+          <div class="flow">
+            <span>① 커밋</span><em>→</em><span>② 푸시</span><em>→</em><span>③ 자동 배포</span><em>→</em><span>④ 주소 확정</span><em>→</em><span>⑤ 짝 접속</span>
+          </div>
+          <label class="step" for="ck-s6-12">
+            <input type="checkbox" id="ck-s6-12" data-key="s6.12">
+            <span><span class="st">확정 배포 주소로 짝이 학생 화면·교사 보드를 최종 확인했고 7차시 공유회 준비를 마쳤다</span></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section class="section memo">
+      <h3><label for="memo">6차시 나의 메모 &amp; 디버깅 회고</label><small>가장 기억에 남는 오류 수정 경험, 7차시 발표 메모 등</small></h3>
+      <textarea id="memo" placeholder="예) 동료가 설명 없이 써 보니 반 코드 입력 칸을 지나쳐서 인라인 저장 폼을 추가함"></textarea>
+    </section>
+
+    <div class="foot">
+      <div><a class="navbtn" href="session5.html">← 5차시</a></div>
+      <button class="reset" id="reset" type="button">6차시 체크 초기화</button>
+      <div><a class="navbtn primary" href="index.html">사전 준비·전체 안내로 ↺</a></div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

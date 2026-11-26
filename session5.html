@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5차시 ㅣ 데이터 입력·저장·조회 구현 — 바이브코딩 실습 페이지(중등심화)</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%2300703e'/><text x='16' y='21' text-anchor='middle' font-size='15' font-weight='700' fill='%23fff' font-family='sans-serif'>5</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-page="s5">
+
+<header class="top">
+  <div class="top-inner">
+    <a class="top-brand" href="index.html">
+      <div class="eyebrow">2026 인공지능 활용 선도교사 후속전문연수</div>
+      <h1>바이브코딩 실습 페이지(중등심화)</h1>
+    </a>
+    <form class="settings" id="settings" autocomplete="off">
+      <label for="v-subject">교과·학년·단원<input id="v-subject" placeholder="고2 인공지능 · 생성형 AI"></label>
+      <label for="v-app">내 앱 이름<input id="v-app" placeholder="수준별 학습자료 변환기"></label>
+      <label for="v-repo">저장소 이름(영문)<input id="v-repo" placeholder="level-reader"></label>
+      <label for="v-classCode">가상 반 코드<input id="v-classCode" class="short" placeholder="1-3"></label>
+      <label class="advtog" for="v-adv">
+        <span>심화 과제</span>
+        <span class="sw"><input type="checkbox" id="v-adv" checked><i></i><b id="v-adv-t">보기</b></span>
+      </label>
+    </form>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sessions" aria-label="차시 페이지 이동">
+    <a class="sbtn" data-page-id="index" href="index.html">
+      <span class="num">안내</span>
+      <span class="t">사전 준비·가이드<span class="subt">접속 링크 · 주의사항</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s4" href="session4.html">
+      <span class="num">4</span>
+      <span class="t">4차시<span class="subt">AI API · 학습자료 앱</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s5" href="session5.html" aria-current="page">
+      <span class="num">5</span>
+      <span class="t">5차시<span class="subt">Vercel 배포 · Supabase</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s6" href="session6.html">
+      <span class="num">6</span>
+      <span class="t">6차시<span class="subt">질문 보드 · 디버깅</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+
+    <div class="nav-quick">
+      <div class="nav-quick-title">5차시 필수 바로가기</div>
+      <a href="https://vercel.com" target="_blank" rel="noopener">Vercel 접속·배포 <span>↗</span></a>
+      <a href="https://supabase.com" target="_blank" rel="noopener">Supabase 접속·DB <span>↗</span></a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub 저장소 <span>↗</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="head">
+      <div class="row">
+        <span class="stage">구성하기 (Construction)</span>
+        <span class="chip">Vercel</span>
+        <span class="chip">Supabase</span>
+        <span class="chip">RLS</span>
+        <span class="chip">50분</span>
+      </div>
+      <h2>5차시 ㅣ 데이터 입력·저장·조회 구현</h2>
+      <p class="goal">4차시 앱을 Vercel로 인터넷에 배포해 누구나 접속하게 만들고, Supabase DB(answers·questions, RLS 적용)와 교사 조회 화면(teacher.html)을 연결해 다른 기기에서도 같은 기록을 확인합니다.</p>
+      <div class="prog"><span class="bar"><i id="pbar"></i></span><span id="ptxt">0% 완료</span></div>
+    </section>
+
+    <!-- 팁 1: 세션 관리 -->
+    <section class="section">
+      <h3>시작 전 Claude Code 팁 ① ㅣ 새 세션으로 4차시 프로젝트 열기<small>3분</small></h3>
+      <div class="stack">
+        <div class="note tip">
+          <b>이어 하기 vs 새 세션</b>
+          4차시 폴더(<code>{repo}</code>)를 선택하되 오늘처럼 <strong>배포·DB 연결 같은 새 기능</strong>을 시작할 때는 <strong>새 세션</strong>을 여는 것을 권장합니다. 이전 대화가 너무 길어지면 응답이 느려지고 토큰 소모량이 커집니다.
+        </div>
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag">기본</span>새 세션 첫 요청 — 현재 상태 요약</span><button class="copy" type="button">복사</button></div>
+          <pre>CLAUDE.md와 PRD.md를 읽고 지금 앱 상태를 요약해줘.</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Vercel 배포 -->
+    <section class="section">
+      <h3>01. Vercel 가입 &amp; 기본 미션 1 ㅣ 내 앱 인터넷에 배포하기<small>15분 · 모델 Sonnet 5.5 · 추론 강도 중간</small></h3>
+      <div class="stack">
+        <div class="manual">
+          <div class="mt"><span class="tag tpl">직접 하기</span>Vercel 접속·가입 및 저장소 Import 순서</div>
+          <ol>
+            <li><a href="https://vercel.com" target="_blank" rel="noopener">https://vercel.com</a> 접속 → <strong>[Sign Up]</strong> → <strong>[Continue with GitHub]</strong> 선택</li>
+            <li>GitHub 권한 승인 화면에서 <strong>[Authorize]</strong> 클릭</li>
+            <li>요금제 선택(Choose a Plan)에서 반드시 무료 개인 요금제 <strong>Hobby (I'm working on personal projects)</strong> 선택 → <strong>[Continue]</strong></li>
+            <li>Import Git Repository에서 <strong>[GitHub]</strong> 연동 → 내 저장소 <code>{repo}</code> 옆 <strong>[Import]</strong> 클릭</li>
+            <li>Environment Variables에 <code>GEMINI_API_KEY</code>(4차시 발급 키) 직접 입력 → <strong>[Deploy]</strong></li>
+          </ol>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>기본 미션 1 — Claude Code로 Vercel 배포 진행</span><button class="copy" type="button">복사</button></div>
+          <pre>이 폴더를 Vercel에 배포하려고 해. 필요한 준비물과 순서를 알려줘. Vercel 로그인과 키 값 입력은 내가 직접 할게.
+
+계획대로 진행해줘. GEMINI_API_KEY는 Vercel 환경변수로 등록하되, 값은 내가 직접 입력할 수 있게 입력 단계에서 멈춰줘. 키 값은 대화에 쓰지 마.
+
+배포가 끝나면 배포 주소를 알려주고, 주소로 접속해 첫 화면이 열리는지 확인해줘.</pre>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag">도움</span>배포 오류 또는 힌트 미동작 시 요청</span><button class="copy" type="button">복사</button></div>
+          <pre>배포 주소를 열었을 때 오류가 나(또는 힌트가 동작하지 않아). Vercel 배포 로그와 GEMINI_API_KEY 환경변수 등록·재배포 여부를 점검하고 원인을 설명해줘.</pre>
+        </div>
+
+        <label class="step" for="ck-s5-1">
+          <input type="checkbox" id="ck-s5-1" data-key="s5.1">
+          <span><span class="st">Vercel 배포 주소(https://….vercel.app)가 발급되었고 PC와 휴대폰 모두에서 첫 화면이 열린다</span></span>
+        </label>
+        <label class="step" for="ck-s5-2">
+          <input type="checkbox" id="ck-s5-2" data-key="s5.2">
+          <span><span class="st">배포 주소에서 수준 선택·집중/다문화 모드·서술형 힌트(GEMINI_API_KEY)가 동작한다</span></span>
+        </label>
+        <label class="step" for="ck-s5-3">
+          <input type="checkbox" id="ck-s5-3" data-key="s5.3">
+          <span><span class="st">F12 Sources·Network에서 API 키가 검색되지 않으며 .env.local이 GitHub에 없다</span></span>
+        </label>
+
+        <div class="fill-card">
+          <div class="fill-head">
+            <h4><span class="fill-badge">직접 작성</span>1차 Vercel 배포 주소 메모</h4>
+            <span class="fill-saved">이 브라우저에 자동 저장됨</span>
+          </div>
+          <div class="fill-grid">
+            <div class="field span2">
+              <label for="s5-url1">발급된 Vercel 배포 주소</label>
+              <input id="s5-url1" data-fill="s5.vercelUrl" data-label="Vercel 배포 주소" placeholder="예: https://level-reader.vercel.app">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02. Supabase 준비와 설계 문서 수정 -->
+    <section class="section">
+      <h3>02. Supabase 준비와 설계 문서 수정<small>12분 · 모델 Opus 5.5 · 추론 강도 높음</small></h3>
+      <div class="stack">
+        <div class="tbl-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>테이블</th><th>저장 목적</th><th>열 구성 (실명 열 없음!)</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>answers</code></td>
+                <td>형성평가 확인 질문 답 (문항별 1줄)</td>
+                <td><code>class_code</code>, <code>student_no</code>, <code>level</code>, <code>question_no</code>, <code>answer</code>, <code>created_at</code></td>
+              </tr>
+              <tr>
+                <td><code>questions</code></td>
+                <td>학생이 AI에게 한 질문 (6차시 보드 원자료)</td>
+                <td><code>class_code</code>, <code>student_no</code>, <code>level</code>, <code>question_text</code>, <code>hint_step</code>(1~3), <code>created_at</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="note warn">
+          <b>RLS(행 수준 보안) &amp; 키 2종 구분 — 반드시 기억하기</b>
+          • <code>publishable key</code>: 공개용(브라우저용) — <strong>이 키로 저장하지 않습니다!</strong><br>
+          • <code>secret key</code>(<code>sb_secret_…</code>): 모든 권한 키 — 오직 서버 함수(<code>api/submit.js</code>·<code>api/results.js</code>)가 환경변수에서만 읽어 사용합니다.<br>
+          • 두 테이블 모두 <strong>RLS를 켜고 브라우저 직접 접근 규칙을 두지 않아</strong> 브라우저→서버 함수→DB 순서로만 접근하게 막습니다.
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag opus">Opus 5.5</span>5차시 설계 문서 수정 요청 (코드 생성 금지)</span><button class="copy" type="button">복사</button></div>
+          <pre>CLAUDE.md와 PRD.md를 읽고 지금 앱 상태를 요약해줘.
+학생의 확인 질문 답과 질문을 Supabase에 저장하려고 해. 설계명세서·PRD·TRD에 추가할 내용을 먼저 제안해줘. 실명은 저장하지 않고 반 코드와 학번만 사용할 거야.
+제안대로 3개 문서를 수정해줘. 아직 코드는 만들지 마.</pre>
+        </div>
+
+        <div class="manual">
+          <div class="mt"><span class="tag tpl">직접 하기</span>Supabase 접속·가입·조직 및 프로젝트 생성</div>
+          <ol>
+            <li><a href="https://supabase.com" target="_blank" rel="noopener">https://supabase.com</a> 접속 → <strong>[Sign in]</strong> → <strong>[Continue with GitHub]</strong> → <strong>[Authorize supabase]</strong></li>
+            <li><strong>[+ New organization]</strong> 생성 → 요금제 <strong>Free ($0/month)</strong> 선택</li>
+            <li><strong>Enable RLS on new tables automatically</strong> 체크 확인</li>
+            <li><strong>[+ New project]</strong> 클릭 후 입력: 이름 <code>{repo}</code> / 지역 <strong>Seoul</strong> / 요금제 <strong>Free</strong> / <strong>DB 비밀번호는 안전한 곳에 따로 기록</strong> (생성 1~2분 소요)</li>
+          </ol>
+        </div>
+
+        <label class="step" for="ck-s5-4">
+          <input type="checkbox" id="ck-s5-4" data-key="s5.4">
+          <span><span class="st">설계명세서·PRD·TRD에 5차시 저장·조회 설계를 반영했고 Supabase 프로젝트 생성을 마쳤다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 03. 기본 미션 2: 테이블 SQL & 키 확인 -->
+    <section class="section">
+      <h3>03. 기본 미션 2 ㅣ DB 테이블 만들기(SQL) &amp; 키 확인<small>10분 · 모델 Sonnet 5.5 · 추론 강도 중간</small></h3>
+      <div class="stack">
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>기본 미션 2 — 테이블 SQL 파일 생성 및 커밋</span><button class="copy" type="button">복사</button></div>
+          <pre>TRD.md의 테이블 설계대로 answers와 questions 테이블을 만드는 SQL을 supabase/migrations/ 폴더에 파일로 만들어줘. 두 테이블 모두 RLS를 켜고, 브라우저에서 직접 읽고 쓰는 규칙은 만들지 마.
+만든 SQL을 커밋하고 GitHub에 올려줘.</pre>
+        </div>
+
+        <div class="manual">
+          <div class="mt"><span class="tag tpl">직접 하기</span>SQL Editor 실행 및 Supabase 키 2개 위치 확인</div>
+          <ol>
+            <li><code>supabase/migrations/</code>에 생성된 SQL 파일 전체 복사</li>
+            <li>Supabase 대시보드 → 왼쪽 <strong>SQL Editor</strong> → 붙여넣기 → <strong>[Run]</strong> 클릭 → <code>Success. No rows returned</code> 확인</li>
+            <li>왼쪽 <strong>Table Editor</strong>에서 <code>answers</code>·<code>questions</code> 테이블 2개와 <strong>RLS enabled</strong> 표시 확인</li>
+            <li>상단 <strong>[Connect]</strong> 버튼 → <strong>Project URL</strong> 확인 (= <code>SUPABASE_URL</code>)</li>
+            <li><strong>Project Settings → API Keys</strong> → <code>publishable</code>이 아닌 <strong>secret key (<code>sb_secret_…</code>)</strong> 확인 (= <code>SUPABASE_SECRET_KEY</code>)</li>
+            <li>내 컴퓨터 <code>.env.local</code>에 <code>SUPABASE_URL</code>, <code>SUPABASE_SECRET_KEY</code>, <code>TEACHER_CODE</code>(교사가 직접 정한 비밀번호) 추가 저장</li>
+          </ol>
+        </div>
+
+        <label class="step" for="ck-s5-5">
+          <input type="checkbox" id="ck-s5-5" data-key="s5.5">
+          <span><span class="st">SQL Editor 실행 성공 및 Table Editor에서 answers·questions 2개 테이블 + RLS 켜짐을 확인했다</span></span>
+        </label>
+        <label class="step" for="ck-s5-6">
+          <input type="checkbox" id="ck-s5-6" data-key="s5.6">
+          <span><span class="st">.env.local에 환경변수 4개(GEMINI_API_KEY, SUPABASE_URL, SUPABASE_SECRET_KEY, TEACHER_CODE)를 준비했다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 04. 기본 미션 3: 저장·조회 기능 구현 + 컨텍스트 관리 팁 -->
+    <section class="section">
+      <h3>04. 기본 미션 3 ㅣ 저장 기능과 교사 조회 기능 만들기<small>10분 · 팁 ③ 컨텍스트 관리(/clear)</small></h3>
+      <div class="stack">
+        <div class="note tip">
+          <b>Claude Code 팁 ③ 컨텍스트 관리</b>
+          • <code>/context</code>: 지금 얼마나 쓰고 있는지 수시 확인 · <code>/compact</code>: 오류 수정이 길어질 때 대화 요약 · <code>/clear</code>: <strong>기능 1개 완료·커밋 후 대화 비우기</strong> · 긴 파일은 붙여넣지 말고 <code>@TRD.md</code>로 지정!
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>① 저장 기능 구현 (api/submit.js)</span><button class="copy" type="button">복사</button></div>
+          <pre>학생 화면 시작에 반 코드와 번호(학번) 입력 칸을 만들고(실명·연락처 입력 칸 없음), 확인 질문 답을 제출하면 api/submit.js가 answers 테이블에, 힌트 질문은 questions 테이블에 저장하게 해줘. Supabase 연결값은 환경변수에서만 읽어줘.</pre>
+        </div>
+
+        <label class="step" for="ck-s5-7">
+          <input type="checkbox" id="ck-s5-7" data-key="s5.7">
+          <span><span class="st">로컬에서 가상 학생 3명({classCode}반 1·2·3번)으로 제출 → Table Editor에 3줄 저장됨을 확인하고 커밋·/clear했다</span></span>
+        </label>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>② 조회 기능 구현 (teacher.html · api/results.js)</span><button class="copy" type="button">복사</button></div>
+          <pre>@CLAUDE.md 와 @TRD.md 를 읽고 조회 기능을 만들자.
+teacher.html을 만들어줘. 교사 코드를 입력하면 api/results.js가 TEACHER_CODE와 비교해 맞을 때만 반별 답과 질문 목록을 보여 주고, 반 코드로 필터링해서 볼 수 있게 해줘. 먼저 로컬에서 teacher.html을 띄워 확인해 보자.</pre>
+        </div>
+
+        <label class="step" for="ck-s5-8">
+          <input type="checkbox" id="ck-s5-8" data-key="s5.8">
+          <span><span class="st">로컬 teacher.html에서 교사 코드 입력·반 코드 필터 조회가 정상 동작하고 틀린 코드는 차단된다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 05. 기본 미션 4: Vercel 환경변수 등록·재배포 & CSV -->
+    <section class="section">
+      <h3>05. 기본 미션 4 ㅣ Vercel 환경변수 4개 등록·재배포 &amp; CSV 내려받기<small>10분 · 배포 주소 최종 점검</small></h3>
+      <div class="stack">
+        <div class="manual">
+          <div class="mt"><span class="tag tpl">직접 하기</span>Vercel 환경변수 4개 등록 및 Redeploy</div>
+          <ol>
+            <li>Vercel 프로젝트 → <strong>Settings → Environment Variables</strong> → <strong>[Add Environment Variable]</strong></li>
+            <li>기존 <code>GEMINI_API_KEY</code> 외 3개 추가: <code>SUPABASE_URL</code>, <code>SUPABASE_SECRET_KEY</code>(<code>sb_secret_…</code> 확인!), <code>TEACHER_CODE</code></li>
+            <li><strong>반드시 [Deployments] → [Redeploy] 실행</strong> 후 새 배포가 <code>Ready</code> 될 때까지 대기</li>
+            <li>접속 확인: 학생 화면 <code>https://….vercel.app/</code> · 교사 화면 <code>https://….vercel.app/teacher.html</code></li>
+          </ol>
+        </div>
+
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag sonnet">Sonnet 5.5</span>기본 미션 4 — 환경변수 등록·재배포 및 전체 흐름 점검</span><button class="copy" type="button">복사</button></div>
+          <pre>코드를 고친 부분이 있으면 먼저 커밋·푸시해줘.
+배포한 Vercel 프로젝트에 Supabase 환경변수 SUPABASE_URL, SUPABASE_SECRET_KEY, TEACHER_CODE를 등록할 차례야. 값은 내가 직접 입력할 수 있게 입력 단계에서 멈춰줘. 키 값은 대화에 쓰지 마.
+등록과 재배포가 끝나면 배포 주소의 학생 화면(/)과 교사 화면(/teacher.html)이 정상 열리는지 순서대로 점검해줘.</pre>
+        </div>
+
+        <div class="manual">
+          <div class="mt"><span class="tag tpl">참고 매뉴얼</span>Supabase CSV 내려받기 &amp; Windows 엑셀 한글 깨짐 해결</div>
+          <ol>
+            <li>Supabase → <strong>Table Editor</strong> → <code>answers</code> 또는 <code>questions</code> 선택</li>
+            <li>표 왼쪽 맨 위 전체 선택 체크박스 체크 → 상단 <strong>Export → Export as CSV</strong> 클릭</li>
+            <li><strong>엑셀에서 한글이 깨질 때 (방법 1)</strong>: 메모장으로 열어 <strong>다른 이름으로 저장 → 인코딩: BOM이 있는 UTF-8</strong>로 다시 저장</li>
+            <li><strong>엑셀에서 한글이 깨질 때 (방법 2)</strong>: 엑셀 빈 통합 문서 → 상단 <strong>데이터 → 텍스트/CSV에서</strong> → 파일 원본 <code>65001: 유니코드(UTF-8)</code> 확인 후 <strong>[로드]</strong></li>
+          </ol>
+        </div>
+
+        <label class="step" for="ck-s5-9">
+          <input type="checkbox" id="ck-s5-9" data-key="s5.9">
+          <span><span class="st">Vercel 환경변수 4개 등록 + Redeploy 완료 후 학생 화면·교사 화면(/teacher.html)이 모두 열린다</span></span>
+        </label>
+        <label class="step" for="ck-s5-10">
+          <input type="checkbox" id="ck-s5-10" data-key="s5.10">
+          <span><span class="st">다른 기기 확인: 휴대폰으로 가상 제출({classCode}반) → PC 교사 화면에서 같은 기록 확인 및 새로고침 유지</span></span>
+        </label>
+        <label class="step" for="ck-s5-11">
+          <input type="checkbox" id="ck-s5-11" data-key="s5.11">
+          <span><span class="st">보안·권한 확인: 교사 코드 없이 조회 차단, F12·GitHub에서 secret key 미노출, RLS 켜짐 확인</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 심화 미션 -->
+    <section class="section adv">
+      <h3>5차시 심화·확장 미션<small>필수 점검 3항목을 모두 통과한 분</small></h3>
+      <div class="stack">
+        <div class="prompt">
+          <div class="ph"><span class="pt"><span class="tag adv">심화</span>교사 화면 CSV 내려받기 또는 학기 종료 삭제 SQL 준비</span><button class="copy" type="button">복사</button></div>
+          <pre>아래 심화 기능 중 하나를 선택해 추가해줘.
+- 교사 화면(teacher.html)에 UTF-8 BOM 포함 CSV 내려받기 버튼 추가(엑셀 한글 깨짐 방지)
+- 같은 학생의 첫 답과 다시 쓴 답을 구분해 보여 주는 재도전 기록 표시
+- 학기 종료 후 기록 삭제용 SQL 파일을 supabase/migrations/ 참고용으로 준비</pre>
+        </div>
+        <label class="step" for="ck-s5-12">
+          <input type="checkbox" id="ck-s5-12" data-key="s5.12">
+          <span><span class="st">(심화) 심화 기능을 구현하고 커밋·푸시 후 배포 주소에서 확인했다</span></span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 마무리 루틴 -->
+    <section class="section">
+      <h3>5차시 마무리 루틴</h3>
+      <div class="stack">
+        <div class="routine">
+          <div class="flow">
+            <span>① 커밋</span><em>→</em><span>② 푸시</span><em>→</em><span>③ 배포 확인</span><em>→</em><span>④ 주소 확인</span><em>→</em><span>⑤ 짝 접속</span>
+          </div>
+          <div class="prompt">
+            <div class="ph"><span class="pt"><span class="tag">루틴</span>5차시 마무리 커밋·푸시</span><button class="copy" type="button">복사</button></div>
+            <pre>오늘 작업을 "5차시: Vercel 배포 및 Supabase 저장·교사 조회 완료" 메시지로 커밋하고 GitHub에 올려줘.</pre>
+          </div>
+          <label class="step" for="ck-s5-13">
+            <input type="checkbox" id="ck-s5-13" data-key="s5.13">
+            <span><span class="st">짝이 내 학생 화면에서 가상 데이터를 제출했고, 내 교사 화면에서 짝의 기록을 확인했다</span></span>
+          </label>
+          <div class="note tip">
+            <b>성찰 질문</b>
+            이 기록을 실제 수업에서 쓰려면 누가, 언제까지 볼 수 있어야 할까요? 학생과 학부모에게 무엇을 미리 안내해야 할까요?
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section memo">
+      <h3><label for="memo">5차시 나의 메모 &amp; 성찰</label><small>배포 중 해결한 오류, 개인정보 안내 메모 등 (키 값은 적지 마세요)</small></h3>
+      <textarea id="memo" placeholder="예) Vercel에 TEACHER_CODE 추가 후 Redeploy를 눌러야 교사 화면이 열림 / 실제 수업 전 학교 개인정보 절차 확인 필요"></textarea>
+    </section>
+
+    <div class="foot">
+      <div><a class="navbtn" href="session4.html">← 4차시</a></div>
+      <button class="reset" id="reset" type="button">5차시 체크 초기화</button>
+      <div><a class="navbtn primary" href="session6.html">6차시로 이동 →</a></div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>

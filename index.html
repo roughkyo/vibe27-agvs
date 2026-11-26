@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>바이브코딩 실습 페이지(중등심화) — 사전 준비 · 전체 안내</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%2300703e'/><text x='16' y='21' text-anchor='middle' font-size='15' font-weight='700' fill='%23fff' font-family='sans-serif'>V</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body data-page="index">
+
+<header class="top">
+  <div class="top-inner">
+    <a class="top-brand" href="index.html">
+      <div class="eyebrow">2026 인공지능 활용 선도교사 후속전문연수</div>
+      <h1>바이브코딩 실습 페이지(중등심화)</h1>
+    </a>
+    <form class="settings" id="settings" autocomplete="off">
+      <label for="v-subject">교과·학년·단원<input id="v-subject" placeholder="고2 인공지능 · 생성형 AI"></label>
+      <label for="v-app">내 앱 이름<input id="v-app" placeholder="수준별 학습자료 변환기"></label>
+      <label for="v-repo">저장소 이름(영문)<input id="v-repo" placeholder="level-reader"></label>
+      <label for="v-classCode">가상 반 코드<input id="v-classCode" class="short" placeholder="1-3"></label>
+      <label class="advtog" for="v-adv">
+        <span>심화 과제</span>
+        <span class="sw"><input type="checkbox" id="v-adv" checked><i></i><b id="v-adv-t">보기</b></span>
+      </label>
+    </form>
+  </div>
+</header>
+
+<div class="wrap">
+  <nav class="sessions" aria-label="차시 페이지 이동">
+    <a class="sbtn" data-page-id="index" href="index.html" aria-current="page">
+      <span class="num">안내</span>
+      <span class="t">사전 준비·가이드<span class="subt">접속 링크 · 주의사항</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s4" href="session4.html">
+      <span class="num">4</span>
+      <span class="t">4차시<span class="subt">AI API · 학습자료 앱</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s5" href="session5.html">
+      <span class="num">5</span>
+      <span class="t">5차시<span class="subt">Vercel 배포 · Supabase</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+    <a class="sbtn" data-page-id="s6" href="session6.html">
+      <span class="num">6</span>
+      <span class="t">6차시<span class="subt">질문 보드 · 디버깅</span></span>
+      <span class="meta"><span class="bar"><i></i></span><span class="pct-txt">0%</span></span>
+    </a>
+
+    <div class="nav-quick">
+      <div class="nav-quick-title">실습 필수 바로가기</div>
+      <a href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">Gemini API 키 발급 <span>↗</span></a>
+      <a href="https://github.com" target="_blank" rel="noopener">GitHub 저장소 <span>↗</span></a>
+      <a href="https://vercel.com" target="_blank" rel="noopener">Vercel 배포 <span>↗</span></a>
+      <a href="https://supabase.com" target="_blank" rel="noopener">Supabase DB <span>↗</span></a>
+      <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude 데스크톱 앱 <span>↗</span></a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="head">
+      <div class="row">
+        <span class="stage">4~6차시 통합 안내</span>
+        <span class="chip">Claude 데스크톱 앱</span>
+        <span class="chip">Gemini API</span>
+        <span class="chip">GitHub</span>
+        <span class="chip">Vercel</span>
+        <span class="chip">Supabase</span>
+      </div>
+      <h2>사전 준비 ㅣ 4~6차시 전체 흐름과 필수 접속 안내</h2>
+      <p class="goal">4차시(AI API 기능 구현) → 5차시(Vercel 배포·Supabase 저장) → 6차시(우리 반 질문 보드·동료 관찰·디버깅) 실습에 필요한 프롬프트, 서비스 접속 방법, 빈칸 작성 양식, 보안 주의사항을 차시별 페이지로 나누어 제공합니다.</p>
+      <div class="prog"><span class="bar"><i id="pbar"></i></span><span id="ptxt">0% 완료</span></div>
+    </section>
+
+    <section class="section">
+      <h3>차시별 실습 페이지 바로가기<small>4·5·6차시가 각각 별도 페이지로 구분되어 있습니다</small></h3>
+      <div class="session-cards">
+        <a class="scard" href="session4.html">
+          <span class="sc-num">4차시 · 구성하기</span>
+          <h4>인공지능 API를 활용한 AI 기능 구현</h4>
+          <p>설계 문서 3종(Opus) → 수준별·다문화 md 자료 → 집중·다문화·형성평가 화면 → Gemini API 소크라테스 힌트(로컬 완성) → GitHub 연결</p>
+          <span class="sc-go">4차시 실습 페이지 열기 →</span>
+        </a>
+        <a class="scard" href="session5.html">
+          <span class="sc-num">5차시 · 구성하기</span>
+          <h4>데이터 입력·저장·조회 구현</h4>
+          <p>Vercel 첫 배포 → Supabase 프로젝트·테이블 SQL·RLS → 저장(<code>api/submit.js</code>)·교사 조회(<code>teacher.html</code>) → 환경변수 4개 등록·재배포·CSV</p>
+          <span class="sc-go">5차시 실습 페이지 열기 →</span>
+        </a>
+        <a class="scard" href="session6.html">
+          <span class="sc-num">6차시 · 표현하기</span>
+          <h4>사용성 검토와 디버깅</h4>
+          <p>우리 반 질문 보드(<code>board.html</code>·통계 뷰) → <code>frontend-design</code> 스킬 디자인 → 동료 말없이 관찰·오류 기록지 → Playwright MCP 시험 → 수정·재배포</p>
+          <span class="sc-go">6차시 실습 페이지 열기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>필수 서비스 접속 링크<small>4~6차시 실습에 사용하는 5개 서비스</small></h3>
+      <div class="link-grid">
+        <a class="link-card" href="https://claude.ai/download" target="_blank" rel="noopener">
+          <div class="lc-top"><span>Claude 데스크톱 앱</span><span>↗</span></div>
+          <div class="lc-url">claude.ai/download</div>
+          <div class="lc-desc">4~6차시 전 과정 Code 탭에서 실습(터미널 CLI 대신 데스크톱 앱 통일, Pro 이상)</div>
+        </a>
+        <a class="link-card" href="https://aistudio.google.com/api-keys" target="_blank" rel="noopener">
+          <div class="lc-top"><span>Google AI Studio (API 키)</span><span>↗</span></div>
+          <div class="lc-url">aistudio.google.com/api-keys</div>
+          <div class="lc-desc">4차시 소크라테스 힌트용 무료 Gemini API 키 발급·복사·삭제 관리</div>
+        </a>
+        <a class="link-card" href="https://github.com" target="_blank" rel="noopener">
+          <div class="lc-top"><span>GitHub</span><span>↗</span></div>
+          <div class="lc-url">github.com</div>
+          <div class="lc-desc">프로젝트 코드·설계 문서·SQL 마이그레이션 보관 (Vercel·Supabase 연동 기준 계정)</div>
+        </a>
+        <a class="link-card" href="https://vercel.com" target="_blank" rel="noopener">
+          <div class="lc-top"><span>Vercel</span><span>↗</span></div>
+          <div class="lc-url">vercel.com</div>
+          <div class="lc-desc">5~6차시 화면·서버 함수 인터넷 배포, 환경변수 4개 관리, GitHub 푸시 시 자동 재배포</div>
+        </a>
+        <a class="link-card" href="https://supabase.com" target="_blank" rel="noopener">
+          <div class="lc-top"><span>Supabase</span><span>↗</span></div>
+          <div class="lc-url">supabase.com</div>
+          <div class="lc-desc">5~6차시 학생 제출(<code>answers</code>·<code>questions</code>) DB, RLS 접근 차단, 통계 뷰 SQL 실행, CSV 내보내기</div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>연수 시작 전 확인 체크리스트<small>체크한 항목은 이 브라우저에 자동 저장됩니다</small></h3>
+      <div class="stack">
+        <label class="step" for="ck-idx-1">
+          <input type="checkbox" id="ck-idx-1" data-key="index.1">
+          <span><span class="st">위 상단 입력 칸에 내 교과·앱 이름·영문 저장소 이름·가상 반 코드를 입력했다</span>
+          <div class="sd">입력한 값은 4·5·6차시 모든 프롬프트의 노란 강조(<mark style="background:var(--yellow-soft);padding:0 3px;">하이라이트</mark>) 자리에 자동으로 채워집니다.</div></span>
+        </label>
+        <label class="step" for="ck-idx-2">
+          <input type="checkbox" id="ck-idx-2" data-key="index.2">
+          <span><span class="st">Claude 데스크톱 앱 설치 및 Code 탭 로그인 완료</span>
+          <div class="sd">Windows 사용자는 Git for Windows도 함께 설치되어 있는지 확인합니다.</div></span>
+        </label>
+        <label class="step" for="ck-idx-3">
+          <input type="checkbox" id="ck-idx-3" data-key="index.3">
+          <span><span class="st">Google AI Studio 접속 및 Gemini API 키 발급 위치 확인</span>
+          <div class="sd">개인 Google 계정 사용 권장(학교 계정은 관리자 정책으로 차단될 수 있음).</div></span>
+        </label>
+        <label class="step" for="ck-idx-4">
+          <input type="checkbox" id="ck-idx-4" data-key="index.4">
+          <span><span class="st">GitHub 계정 로그인 완료 (Vercel·Supabase는 GitHub 계정으로 이어서 가입)</span>
+          <div class="sd">4차시에 만든 GitHub 저장소 1개를 5차시·6차시까지 그대로 이어서 사용합니다.</div></span>
+        </label>
+        <label class="step" for="ck-idx-5">
+          <input type="checkbox" id="ck-idx-5" data-key="index.5">
+          <span><span class="st">실습용 원문 자료(교과서 지문 또는 생성형 AI의 원리 자료) 준비 완료</span></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>4~6차시 공통 모델 선택 &amp; 역할 분담<small>PPTX 기준 권장 조합</small></h3>
+      <div class="stack">
+        <div class="tbl-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>모델</th><th>추론 강도(Effort)</th><th>특징</th><th>4~6차시 주요 사용 구간</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Opus 5.5</strong></td><td>중간 ~ 높음</td><td>깊이 사고하는 모델(느리고 토큰 소모 큼)</td><td>설계명세서·PRD·TRD 작성/수정, 수준별 md 변환, DB·보안 설계, 오류 원인 분석</td></tr>
+              <tr><td><strong>Sonnet 5.5</strong></td><td>중간 (복잡 시 높음)</td><td>빠르고 정확한 구현용 모델</td><td>화면·API 구현, SQL 파일 생성, Vercel 배포, 질문 보드 제작, 1건씩 오류 수정</td></tr>
+              <tr><td><strong>Haiku 5.5</strong></td><td>낮음</td><td>가장 빠르고 가벼움</td><td>간단한 질문, 문구·색상 소규모 수정</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tbl-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr><th>서비스</th><th>역할</th><th>주요 환경변수 / 파일</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>GitHub</strong></td><td>코드·설계 문서·SQL 파일 보관 및 버전 관리</td><td><code>CLAUDE.md</code>, <code>PRD.md</code>, <code>TRD.md</code>, <code>.gitignore</code>, <code>.vercelignore</code></td></tr>
+              <tr><td><strong>Vercel</strong></td><td>HTML·CSS·JS 화면 및 Node 서버 함수 인터넷 배포</td><td><code>GEMINI_API_KEY</code>, <code>SUPABASE_URL</code>, <code>SUPABASE_SECRET_KEY</code>, <code>TEACHER_CODE</code></td></tr>
+              <tr><td><strong>Supabase</strong></td><td>학생 제출 기록 저장(PostgreSQL) 및 행 수준 보안(RLS)</td><td><code>answers</code>, <code>questions</code>, <code>supabase/migrations/*.sql</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>실습 시 절대 주의사항 5가지<small>보안·개인정보·배포 오류 예방</small></h3>
+      <div class="stack">
+        <div class="note warn">
+          <b>1. API 키·secret key·DB 비밀번호를 절대 코드·대화창·GitHub에 입력하지 않기</b>
+          <code>GEMINI_API_KEY</code>, <code>SUPABASE_SECRET_KEY</code>(<code>sb_secret_…</code>), <code>TEACHER_CODE</code>는 내 컴퓨터의 <code>.env.local</code>과 Vercel Environment Variables에만 직접 입력합니다. <code>.gitignore</code>에 <code>.env*</code>가 포함되어 있는지 항상 확인하세요.
+        </div>
+        <div class="note warn">
+          <b>2. 학생 실명·연락처 입력 금지 — 가상 반 코드와 번호만 사용</b>
+          연수 중 모든 테스트는 가상 데이터(예: <code>1-3반</code> 또는 <code>2-1반</code>, 번호 <code>1·2·3·7</code>)만 사용합니다. 집중 시간과 이탈 횟수는 학생 화면에만 표시하고 DB에 저장하지 않습니다.
+        </div>
+        <div class="note warn">
+          <b>3. Vercel 환경변수 등록·수정 후에는 반드시 Redeploy(재배포)</b>
+          환경변수를 추가·변경만 하면 이전 배포에는 적용되지 않습니다. Vercel Deployments에서 새 배포가 <code>Ready</code> 상태가 된 뒤 시험하세요.
+        </div>
+        <div class="note warn">
+          <b>4. Supabase DB 구조 변경(새 SQL)은 SQL Editor에서 직접 Run</b>
+          GitHub에 푸시하면 Vercel 화면·서버 함수는 자동 배포되지만, <code>supabase/migrations/*.sql</code>의 새 테이블·통계 뷰는 Supabase SQL Editor에 붙여넣고 <code>Run</code>을 눌러야 반영됩니다.
+        </div>
+        <div class="note tip">
+          <b>5. 한 번에 한 기능·오류 1건씩 수정하고 커밋·/clear 습관 들이기</b>
+          여러 오류를 한꺼번에 고치면 원인을 찾기 어렵습니다. 기능 1개 또는 오류 1건을 마치고 커밋한 뒤 <code>/clear</code>로 대화를 정리하면 정확도가 높아지고 토큰 소모도 줄어듭니다.
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>나의 실습 주소·계정 메모<small>연수생이 직접 채워 두는 공간 (이 브라우저에만 저장, 키 값은 적지 마세요)</small></h3>
+      <div class="fill-card">
+        <div class="fill-head">
+          <h4><span class="fill-badge">직접 작성</span>내 프로젝트 URL 기록표</h4>
+          <span class="fill-saved">이 브라우저에 자동 저장됨</span>
+        </div>
+        <div class="fill-grid">
+          <div class="field">
+            <label for="f-gh">GitHub 저장소 주소</label>
+            <input id="f-gh" data-fill="home.githubUrl" data-label="GitHub 저장소 주소" placeholder="예: https://github.com/내아이디/level-reader">
+          </div>
+          <div class="field">
+            <label for="f-vc">Vercel 배포 주소 (학생용)</label>
+            <input id="f-vc" data-fill="home.vercelUrl" data-label="Vercel 배포 주소(학생용)" placeholder="예: https://level-reader.vercel.app">
+          </div>
+          <div class="field">
+            <label for="f-tc">교사용 제출 목록 주소</label>
+            <input id="f-tc" data-fill="home.teacherUrl" data-label="교사용 제출 목록 주소" placeholder="배포 주소 뒤에 /teacher.html">
+          </div>
+          <div class="field">
+            <label for="f-bd">교사용 질문 보드 주소 (6차시)</label>
+            <input id="f-bd" data-fill="home.boardUrl" data-label="교사용 질문 보드 주소" placeholder="배포 주소 뒤에 /board.html">
+          </div>
+          <div class="field">
+            <label for="f-sb">Supabase 프로젝트 이름 / 지역</label>
+            <input id="f-sb" data-fill="home.supabaseProj" data-label="Supabase 프로젝트" placeholder="예: level-reader / Seoul">
+          </div>
+          <div class="field">
+            <label for="f-pair">짝(동료 교사) 배포 주소</label>
+            <input id="f-pair" data-fill="home.pairUrl" data-label="짝 배포 주소" placeholder="동료 관찰 시 공유받은 주소">
+          </div>
+        </div>
+        <div class="fill-actions">
+          <button type="button" class="btn-copy-fill" data-prefix="[내 프로젝트 주소 정리]">작성 내용 복사</button>
+          <button type="button" class="btn-clear-fill">이 표 비우기</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="foot">
+      <div></div>
+      <button class="reset" id="reset" type="button">이 페이지 체크 초기화</button>
+      <div><a class="navbtn primary" href="session4.html">4차시 시작하기 →</a></div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
