@@ -60,6 +60,9 @@ function renderPrompts() {
   document.querySelectorAll('pre[data-raw]').forEach((pre) => {
     pre.innerHTML = fillHtml(pre.dataset.raw);
   });
+  document.querySelectorAll('[data-var-raw]').forEach((el) => {
+    el.textContent = fillPlain(el.dataset.varRaw);
+  });
 }
 
 async function copyText(text, btn, fallbackNode) {
@@ -199,9 +202,14 @@ function initCheckboxes() {
 }
 
 function initPromptCopy() {
-  // 초기 <pre> 내용을 data-raw로 보존
+  // 초기 <pre> 내용 및 본문·표·체크리스트 안의 {변수}를 data-raw로 보존
   document.querySelectorAll('.prompt pre').forEach((pre) => {
     if (!pre.dataset.raw) pre.dataset.raw = pre.textContent.trim();
+  });
+  document.querySelectorAll('.manual code, .guide-table code, .step .st, .note code').forEach((el) => {
+    if (/\{(subject|app|repo|classCode)\}/.test(el.textContent)) {
+      el.dataset.varRaw = el.textContent;
+    }
   });
   renderPrompts();
 
